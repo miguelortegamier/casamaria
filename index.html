@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Guía de la casa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head>
+<body>
+<style>
+/* Layout: portada con mosaico de secciones siempre visible (sin menú oculto); cada sección es una vista con barra fija «← Inicio» */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#1b2430; --muted:#5a6676; --line:#dde2e8;
+  --accent:#1f5f8b; --accent-soft:#e6f0f7; --warn:#8a4b00; --warn-soft:#fff3e0;
+  --help:#a3261b; --help-soft:#fdecea;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1a2129; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2c3743;
+  --accent:#7fb6dc; --accent-soft:#1c2e3c; --warn:#f0b062; --warn-soft:#2e2414;
+  --help:#ff8a7a; --help-soft:#3a1d1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1a2129; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2c3743;
+  --accent:#7fb6dc; --accent-soft:#1c2e3c; --warn:#f0b062; --warn-soft:#2e2414;
+  --help:#ff8a7a; --help-soft:#3a1d1a; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap,.bar-in{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Barra de sección */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;gap:.75rem;padding-block:.5rem;min-height:3rem}
+.back{display:inline-flex;align-items:center;gap:.35rem;font:600 .95rem/1 var(--font-body);color:var(--accent);text-decoration:none;padding:.55rem .8rem .55rem .5rem;border-radius:999px;background:var(--accent-soft);flex:none}
+.back:focus-visible,.tile:focus-visible,.chips a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar-title{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Portada */
+.home{padding-block:1.5rem 2.5rem}
+.home-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1.25rem}
+.home-icon{font-size:2.3rem;line-height:1}
+.home h1{font-size:1.75rem;line-height:1.1;margin:0}
+.home p.sub{margin:.2rem 0 0;color:var(--muted);font-size:.95rem;line-height:1.35}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem .85rem;text-decoration:none;color:var(--fg);min-height:6.6rem;transition:transform .12s ease,border-color .12s ease}
+.tile:hover{border-color:var(--accent)}
+.tile:active{transform:scale(.98)}
+.tile .ico{font-size:1.7rem;line-height:1}
+.tile .name{font-weight:600;font-size:1.02rem;line-height:1.25}
+.tile .what{font-size:.82rem;color:var(--muted);line-height:1.35}
+.tile .soon{margin-top:auto;font-size:.72rem;font-weight:500;color:var(--muted)}
+.tile .soon::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;border:1.5px solid var(--muted);margin-right:.35rem;vertical-align:.05em}
+.tile.help{background:var(--help-soft);border-color:transparent}
+.tile.help .name{color:var(--help)}
+.home .foot{margin-top:1.25rem}
+
+/* Contenido de sección */
+.page{padding-block:1.5rem 5rem}
+.page h1{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem;display:flex;align-items:center;gap:.6rem;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 1.25rem;max-width:62ch}
+h2{font-size:1.2rem;margin:2.25rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.08rem;margin:1.75rem 0 .5rem}
+h4{font-size:1rem;margin:1.25rem 0 .4rem}
+h2,h3,h4{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+p,li{max-width:66ch}
+ul,ol{padding-left:1.3rem}
+li{margin:.25rem 0}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);padding:.1em .35em;border-radius:4px}
+a{color:var(--accent)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin:1rem 0}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.term b{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+.term p{margin:0}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:.75rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.note b{color:var(--warn)}
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.pill{display:inline-block;font-size:.8rem;font-weight:600;padding:.1rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.off{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.chain{font-family:var(--font-mono);font-size:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;line-height:1.7}
+.check{list-style:none;padding-left:0}
+.check li{padding-left:1.8rem;position:relative;margin:.5rem 0}
+.check li::before{content:"";position:absolute;left:0;top:.3rem;width:1.05rem;height:1.05rem;border:1.5px solid var(--muted);border-radius:4px}
+.photo{margin:1.25rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.photo img{width:13rem;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.photo figcaption,.gallery figcaption{color:var(--muted);font-size:.85rem;max-width:40ch}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:.75rem;margin:1.25rem 0}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.gallery img{width:100%;aspect-ratio:1;object-fit:contain;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.5rem;box-sizing:border-box}
+
+/* Índice dentro de la sección */
+.toc{display:flex;gap:.5rem;overflow-x:auto;padding:.1rem 0 .4rem;margin:0 0 1rem;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc button{flex:none;font:500 .85rem/1 var(--font-body);color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:.55rem .85rem;cursor:pointer}
+.toc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Parte técnica plegable */
+details.tech{margin-top:2.5rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.tech>summary{cursor:pointer;list-style:none;padding:1rem 1.1rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+details.tech>summary::-webkit-details-marker{display:none}
+details.tech>summary::after{content:"＋";color:var(--accent);font-size:1.2rem}
+details.tech[open]>summary::after{content:"－"}
+details.tech>summary small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+details.tech>.tech-body{padding:0 1.1rem 1.25rem;border-top:1px solid var(--line)}
+details.tech .tbl{background:var(--bg)}
+
+/* Sección por completar */
+.todo{background:var(--surface);border:1.5px dashed var(--line);border-radius:12px;padding:1.1rem 1.2rem;margin:1rem 0}
+.todo h2{border:0;padding:0;margin:0 0 .4rem;font-size:1.05rem}
+.todo p{margin:.25rem 0 .5rem;color:var(--muted)}
+
+/* Contactos */
+.contacts{display:grid;gap:.6rem;margin:1rem 0}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.contact b{display:block}
+.contact span{color:var(--muted);font-size:.88rem}
+.contact .num{font:600 1.15rem/1 var(--font-mono);color:var(--fg);user-select:all;white-space:nowrap}
+.contact.sos{background:var(--help-soft);border-color:transparent}
+.contact.sos .num{color:var(--help);font-size:1.5rem}
+.contact.blank .num{color:var(--muted);font-weight:400;font-size:.9rem;font-family:var(--font-body)}
+
+/* Navegación al final de cada sección */
+.more{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line)}
+.more p{margin:0 0 .6rem;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips a{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.5rem .8rem;font-size:.9rem}
+.chips a[aria-current="page"]{display:none}
+
+.top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;z-index:4}
+.foot{color:var(--muted);font-size:.85rem}
+
+@media (max-width:640px){
+  .page h1{font-size:1.55rem}
+  h2{font-size:1.12rem;margin-top:2rem}
+  .photo img{width:11rem}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery figcaption{font-size:.8rem}
+  .tbl{border:0;background:none !important;overflow:visible}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tbl tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;margin-bottom:.6rem}
+  details.tech .tbl tr{background:var(--bg)}
+  .tbl td{border:0;padding:.15rem 0;font-size:.95rem}
+  .tbl td::before{content:attr(data-label);display:block;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+  .tbl td:first-child{font-size:1rem;font-weight:600}
+  .tbl td:first-child::before{display:none}
+  details.tech>.tech-body{padding:0 .9rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+
+<!-- PORTADA -->
+<main class="view wrap home" id="view-inicio">
+  <div class="home-head">
+    <span class="home-icon" aria-hidden="true">🏠</span>
+    <div><h1>Guía de la casa</h1><p class="sub">Todo lo necesario para disfrutar de la casa</p></div>
+  </div>
+  <nav class="tiles" aria-label="Secciones de la guía">
+    <a class="tile" href="#calefaccion"><span class="ico" aria-hidden="true">🔥</span><span class="name">Calefacción</span><span class="what">Termostatos por zonas y caldera</span></a>
+    <a class="tile" href="#television"><span class="ico" aria-hidden="true">📺</span><span class="name">Televisión</span><span class="what">Mandos, canales y apps</span><span class="soon">Por completar</span></a>
+    <a class="tile" href="#cocina"><span class="ico" aria-hidden="true">🍳</span><span class="name">Cocina</span><span class="what">Placa, horno y lavavajillas</span><span class="soon">Por completar</span></a>
+    <a class="tile" href="#lavadora"><span class="ico" aria-hidden="true">🧺</span><span class="name">Lavadora</span><span class="what">Programas y tendido</span><span class="soon">Por completar</span></a>
+    <a class="tile" href="#agua"><span class="ico" aria-hidden="true">🚿</span><span class="name">Agua caliente</span><span class="what">Qué hace falta para tenerla</span></a>
+    <a class="tile" href="#basura"><span class="ico" aria-hidden="true">♻️</span><span class="name">Basura y reciclaje</span><span class="what">Contenedores del pueblo</span></a>
+    <a class="tile" href="#salir"><span class="ico" aria-hidden="true">🚪</span><span class="name">Antes de salir</span><span class="what">Al irte y antes de volver</span></a>
+    <a class="tile help" href="#ayuda"><span class="ico" aria-hidden="true">🆘</span><span class="name">¿Necesitas ayuda?</span><span class="what">Teléfonos y averías</span></a>
+  </nav>
+  <p class="foot">Actualizada el 29 de noviembre de 2026.</p>
+</main>
+
+<!-- BARRA DE SECCIÓN (se muestra fuera de la portada) -->
+<header class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <a class="back" href="#inicio"><span aria-hidden="true">←</span> Inicio</a>
+    <span class="bar-title" id="bar-title"></span>
+  </div>
+</header>
+
+<!-- CALEFACCIÓN -->
+<section class="view wrap page" id="view-calefaccion" data-title="🔥 Calefacción" hidden>
+  <h1><span aria-hidden="true">🔥</span> Calefacción</h1>
+  <p class="lead">La casa tiene calefacción por zonas: cada zona se calienta por separado, según su propio termostato. Lo de abajo es el uso diario. Al final está la información técnica, para quien mantiene la instalación.</p>
+
+
+  <h2>Cómo funciona</h2>
+  <p>Esta guía usa dos palabras con un sentido concreto:</p>
+  <div class="terms">
+    <div class="term"><b>Habilitar la caldera</b><p>Dejarla preparada para funcionar. Habilitada no calienta por sí sola.</p></div>
+    <div class="term"><b>Arrancar</b><p>La caldera se pone en marcha y calienta el agua. Lo hace sola cuando hace falta.</p></div>
+  </div>
+  <p>Con la caldera habilitada:</p>
+  <ul>
+    <li><strong>Calefacción:</strong> la caldera arranca cuando el termostato de alguna zona pide calor.</li>
+    <li><strong>Agua caliente de los grifos:</strong> la caldera arranca al abrir un grifo de agua caliente. No hace falta que ningún termostato pida calor.</li>
+  </ul>
+  <p>Todo se maneja desde el Panel PRO (la pantalla de la vivienda) o desde el móvil, con la app de Sonoff (eWeLink).</p>
+  <figure class="photo"><img src="fotos/panel-pro.png" alt="Panel PRO de Sonoff: pantalla táctil de pared con la hora, el tiempo y accesos a los dispositivos" width="350" height="366"><figcaption>El Panel PRO: la pantalla de pared desde la que se manejan los termostatos y la caldera.</figcaption></figure>
+
+  <h2>Habilitar y deshabilitar la caldera</h2>
+  <p>Hay dos formas:</p>
+  <ul>
+    <li><strong>Desde el Panel PRO o la app de Sonoff:</strong> abre el dispositivo MINI-D de la caldera y ponlo en ON para habilitarla o en OFF para deshabilitarla.</li>
+    <li><strong>Con el botón de la propia caldera.</strong></li>
+  </ul>
+  <p>Con la caldera deshabilitada no hay calefacción ni agua caliente.</p>
+  <figure class="photo"><img src="fotos/caldera-domusa.png" alt="Caldera DOMUSA Evolution: mueble gris con el panel de mandos y la pantalla en la parte superior"><figcaption>La caldera DOMUSA. El botón y la pantalla están en el panel de mandos de arriba.</figcaption></figure>
+
+  <h2>Calefacción: los termostatos</h2>
+  <p>Cada zona tiene su termostato en el Panel PRO y en la app. Eliges la temperatura que quieres (la consigna) y el sistema hace el resto.</p>
+  <figure class="photo"><img src="fotos/sensor-temperatura.png" alt="Sensor de temperatura: cajita blanca con el dibujo de un termómetro"><figcaption>El sensor de temperatura de una zona. Hay uno en cada zona y lleva pila.</figcaption></figure>
+  <ol>
+    <li>Abre el termostato de la zona en el Panel PRO o en la app.</li>
+    <li>Sube o baja la temperatura, o enciende o apaga el termostato.</li>
+    <li>Si tiene programación horaria, revísala allí mismo.</li>
+  </ol>
+  <p>Lo que cambies en el Panel aparece en la app, y al revés.</p>
+  <ul>
+    <li>Zona más fría que la consigna → la zona calienta.</li>
+    <li>Temperatura alcanzada → la zona deja de calentar.</li>
+    <li>Termostato apagado → esa zona no calienta aunque haga frío.</li>
+  </ul>
+  <p>Cuando una zona pide calor tarda unos minutos en empezar a calentar. Es normal.</p>
+
+  <h2>Situaciones habituales</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Situación</th><th>Caldera</th><th>Termostatos</th></tr></thead>
+    <tbody>
+      <tr><td>Uso normal en invierno</td><td><span class="pill">Habilitada</span></td><td>Encendidos (o con su programación)</td></tr>
+      <tr><td>Una habitación sin usar</td><td><span class="pill">Habilitada</span></td><td>Esa zona apagada o con temperatura baja</td></tr>
+      <tr><td>Ausencia de unos días</td><td><span class="pill">Habilitada</span></td><td>Temperatura baja en todas las zonas</td></tr>
+      <tr><td>Vacaciones largas en invierno</td><td><span class="pill off">Deshabilitada</span></td><td>Apagados</td></tr>
+      <tr><td>Verano</td><td>Habilitada si quieres agua caliente; si no, deshabilitada</td><td>Apagados</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Antes de volver de un viaje:</strong> habilita la caldera y sube las temperaturas desde el móvil unas horas antes de llegar.</p>
+
+  <h2>Si algo falla</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Qué pasa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Ninguna zona calienta</td><td>Comprueba en el Panel PRO o en la app que la caldera está habilitada. Mira si la pantalla de la caldera muestra un error</td></tr>
+      <tr><td>No hay agua caliente en los grifos</td><td>Comprueba que la caldera está habilitada</td></tr>
+      <tr><td>Una zona no calienta</td><td>Revisa su termostato: encendido y con una temperatura por encima de la actual. Espera unos minutos</td></tr>
+      <tr><td>Una zona calienta sin parar</td><td>Apaga su termostato. Si sigue calentando, avisa a quien mantiene la instalación</td></tr>
+      <tr><td>Ha saltado un diferencial de la calefacción</td><td>Súbelo una vez. Si vuelve a saltar, no insistas y avisa a un electricista</td></tr>
+      <tr><td>La app no responde</td><td>Sin Internet la app no funciona, pero el Panel PRO sigue controlando las zonas</td></tr>
+      <tr><td>El Panel PRO no responde</td><td>Reinícialo</td></tr>
+    </tbody>
+  </table></div>
+  <p>Si con esto no se arregla, avisa a quien mantiene la instalación. Tiene los detalles en «Información técnica», al final de esta sección.</p>
+
+  <h2>Mejor no tocar</h2>
+  <ul>
+    <li><strong>Los diferenciales 1 y 2 de la calefacción:</strong> no los bajes salvo para una reparación. Sin corriente, las zonas no calientan y la caldera pierde la protección contra heladas.</li>
+    <li><strong>El termostato de la propia caldera:</strong> déjalo apagado o con una temperatura baja.</li>
+  </ul>
+
+  <details class="tech">
+    <summary><span>Información técnica<small>Relés, electroválvulas, cableado y averías. Para quien mantiene la instalación.</small></span></summary>
+    <div class="tech-body">
+
+
+  <h3>Cómo funciona el sistema</h3>
+  <p>El Panel PRO es el cerebro: decide qué zonas calientan. La caldera solo arranca si está habilitada (con el MINI-D o con su botón) y al menos una válvula de zona está abierta.</p>
+  <p>Hay tres zonas y cada una tiene su propia cadena. Cuando una válvula termina de abrir, su microinterruptor de final de carrera da la orden de marcha a la caldera.</p>
+  <div class="chain">sensor de temperatura → termostato virtual (Panel PRO) → relé Sonoff (Zigbee) → electroválvula Orkli → micro → bornes TA de la caldera</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Elemento</th><th>Dónde está</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>Panel PRO</td><td>En la vivienda</td><td>Tiene los 3 termostatos virtuales. Lee los sensores y activa los relés por Zigbee</td></tr>
+      <tr><td>Sensores de temperatura (3)</td><td>Uno en cada zona</td><td>Miden la temperatura de su zona y la envían al Panel PRO</td></tr>
+      <tr><td>Relés Sonoff (3)</td><td>Caja de relés, diferencial 1</td><td>Dan fase (cable marrón) al motor de su electroválvula</td></tr>
+      <tr><td>Electroválvulas Orkli (3)</td><td>Salidas del colector de ida</td><td>Abren o cierran el agua de cada circuito. Al abrir del todo, su micro cierra el contacto</td></tr>
+      <tr><td>Sonoff MINI-D</td><td>Jumper J6 de la caldera</td><td>Habilita o bloquea la caldera a distancia por Wi-Fi (contacto seco)</td></tr>
+      <tr><td>Caldera DOMUSA Evolution EV HFM</td><td>Diferencial 2</td><td>Calienta el agua cuando está habilitada y recibe orden de marcha en los bornes TA</td></tr>
+      <tr><td>Termostato de la caldera</td><td>En paralelo con los micros (bornes TA)</td><td>También puede dar orden de marcha</td></tr>
+    </tbody>
+  </table></div>
+  <p>Todo se maneja desde el propio Panel PRO o desde el móvil con la app de Sonoff (eWeLink).</p>
+  <figure class="photo"><img src="fotos/panel-pro.png" alt="Panel PRO de Sonoff" width="350" height="366"><figcaption>Panel PRO de Sonoff: aloja los tres termostatos virtuales y hace de pasarela Zigbee con los relés.</figcaption></figure>
+  <div class="gallery">
+    <figure class=""><img src="fotos/sensor-temperatura.png" alt="Sensor de temperatura"><figcaption>Sensor de temperatura (uno por zona). Funciona con pila y envía la lectura al Panel PRO.</figcaption></figure>
+    <figure class=""><img src="fotos/rele-zona-sonoff.png" alt="Relé Sonoff de zona con bornes N, N, L Out, L In, S1 y S2"><figcaption>Relé Sonoff de zona (tres, en la caja de relés del diferencial 1). Por L Out da fase al motor de su electroválvula.</figcaption></figure>
+    <figure class=""><img src="fotos/electrovalvula-orkli.png" alt="Electroválvula Orkli con el motor rojo sobre el cuerpo de latón"><figcaption>Electroválvula Orkli (tres, en las salidas del colector de ida). Dentro del motor rojo está el micro de final de carrera.</figcaption></figure>
+    <figure class=""><img src="fotos/sonoff-mini-d.png" alt="Sonoff MINI-D con bornes NO, COM y NC arriba y N, L, S1, S2, DC+ y DC- abajo"><figcaption>Sonoff MINI-D. Su contacto seco (bornes NO, COM y NC) va al jumper J6 de la caldera.</figcaption></figure>
+    <figure class=""><img src="fotos/caldera-domusa.png" alt="Caldera DOMUSA Evolution EV HFM"><figcaption>Caldera DOMUSA Evolution EV HFM. Bornes TA para la orden de marcha y jumper J6 para la habilitación.</figcaption></figure>
+  </div>
+
+  <h3>Habilitar y deshabilitar la caldera</h3>
+  <p>En este manual, habilitar la caldera significa dejarla preparada, y arrancar significa que el quemador se pone en marcha y calienta el agua. La caldera se habilita o se deshabilita de dos formas: a distancia con el Sonoff MINI-D (desde el Panel PRO o desde la app de Sonoff) o con el botón de la propia caldera. Una vez habilitada, arranca cuando alguna zona pide calor o cuando se abre un grifo de agua caliente.</p>
+  <h4>Habilitar</h4>
+  <ol>
+    <li>Comprueba que el diferencial 2 (caldera) está subido y que la caldera tiene corriente.</li>
+    <li>En el Panel PRO o en la app de Sonoff, abre el dispositivo MINI-D de la caldera y ponlo en ON. También puedes habilitarla con el botón de la propia caldera.</li>
+    <li>Comprueba que hay al menos un termostato virtual activo con una consigna superior a la temperatura de su zona (ver la sección siguiente).</li>
+    <li>Al cabo de un rato, la válvula de esa zona termina de abrir y la caldera arranca.</li>
+  </ol>
+  <h4>Deshabilitar</h4>
+  <ol>
+    <li>En el Panel PRO o en la app de Sonoff, pon el MINI-D en OFF, o deshabilítala con el botón de la propia caldera.</li>
+    <li>La caldera queda en reposo pero con corriente. No bajes el diferencial 2 si quieres mantener la protección antiheladas.</li>
+  </ol>
+  <p><strong>Caldera habilitada sin zonas abiertas:</strong> si la caldera está habilitada pero todas las electroválvulas están cerradas, la caldera no arranca. Ningún micro da la orden de marcha y queda en reposo. La excepción es el termostato de la propia caldera, que puede darla por su cuenta (ver «Si algo falla»).</p>
+  <p><strong>Agua caliente de los grifos:</strong> para tenerla basta con que la caldera esté habilitada (con el MINI-D o con su botón) antes de abrir el grifo. No hace falta que ningún termostato pida calor. Con la caldera deshabilitada no sale agua caliente.</p>
+  <div class="note"><b>Por confirmar en tu caldera:</b> qué estado del MINI-D corresponde a «caldera habilitada». Lo normal es que ON (contacto cerrado en J6) la habilite. Haz una prueba y corrige este apartado si es al revés.</div>
+
+  <h3>Termostatos virtuales</h3>
+  <p>Cada zona tiene un termostato virtual en el Panel PRO. Ajustas su temperatura deseada (consigna) y el Panel abre o cierra la válvula de esa zona por sí solo.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Termostato virtual</th><th>Sensor</th><th>Relé</th><th>Válvula</th><th>Zona</th></tr></thead>
+    <tbody>
+      <tr><td>Termostato 1</td><td>Sensor zona 1</td><td>Sonoff 1</td><td>V1</td><td>Circuito 1</td></tr>
+      <tr><td>Termostato 2</td><td>Sensor zona 2</td><td>Sonoff 2</td><td>V2</td><td>Circuito 2</td></tr>
+      <tr><td>Termostato 3</td><td>Sensor zona 3</td><td>Sonoff 3</td><td>V3</td><td>Circuito 3</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Qué hace cada termostato</h4>
+  <ul>
+    <li>Temperatura de la zona por debajo de la consigna → activa su relé → la válvula abre → la caldera arranca (si está habilitada).</li>
+    <li>Temperatura alcanzada → desactiva el relé → la válvula cierra. Si ninguna otra válvula está abierta, la caldera para.</li>
+    <li>Termostato apagado → esa zona no calienta aunque haga frío.</li>
+  </ul>
+  <p>Para que la calefacción caliente una zona hacen falta dos cosas a la vez: la caldera habilitada (con el MINI-D o con su botón) y el termostato de esa zona pidiendo calor.</p>
+
+  <h3>Si algo falla</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Ninguna zona calienta</td><td>MINI-D en OFF o sin conexión</td><td>Comprueba en el Panel PRO o en la app que el MINI-D está en línea y en ON</td></tr>
+      <tr><td>Ninguna zona calienta</td><td>Caldera sin corriente o en bloqueo</td><td>Mira el diferencial 2 y la pantalla de la caldera. Si muestra un código de error, consúltalo en su manual</td></tr>
+      <tr><td>Ninguna zona calienta y los relés no responden</td><td>Diferencial 1 bajado</td><td>Súbelo. Si vuelve a saltar, no insistas y avisa a un electricista</td></tr>
+      <tr><td>Una sola zona no calienta</td><td>Termostato apagado o consigna baja</td><td>Revisa ese termostato en el Panel PRO o en la app</td></tr>
+      <tr><td>Una sola zona no calienta</td><td>Relé sin conexión Zigbee</td><td>Comprueba en el Panel PRO que el relé aparece en línea. Si no, acércalo o reinicia el Panel</td></tr>
+      <tr><td>Una sola zona no calienta</td><td>Sensor sin pila o sin conexión</td><td>Comprueba que el sensor da lectura. Cambia la pila si hace falta</td></tr>
+      <tr><td>El relé se activa pero la caldera no arranca</td><td>La válvula no abre (motor) o su micro no cierra</td><td>Espera unos minutos: la válvula tarda en abrir. Si sigue igual, avisa a un técnico</td></tr>
+      <tr><td>Una zona calienta sin parar</td><td>Relé bloqueado en ON o sensor con lectura errónea</td><td>Apaga ese termostato. Si la zona sigue calentando, apaga el relé desde la app</td></tr>
+      <tr><td>No hay control desde el móvil</td><td>Sin Internet o Wi-Fi caído</td><td>El Panel PRO sigue controlando las zonas en local. El MINI-D no se podrá cambiar hasta que vuelva el Wi-Fi</td></tr>
+      <tr><td>El Panel PRO no funciona</td><td>Panel apagado o colgado</td><td>Reinícialo. Mientras tanto los relés no reciben órdenes y lo normal es que se queden como estaban</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Ojo con el termostato de la caldera:</b> está en paralelo con los micros. Si pide calor con todas las válvulas cerradas, la caldera puede arrancar sin tener por dónde mover el agua. Manténlo apagado o con una consigna baja.</div>
+
+  <h3>Seguridad y mantenimiento</h3>
+  <p>Antes de tocar cualquier cable, baja el diferencial que corresponde: el 1 para los relés y las electroválvulas, el 2 para la caldera. Los motores de las válvulas y los relés trabajan a 230 V.</p>
+  <p><strong>Mejor no bajar el diferencial 2</strong> salvo para una reparación: sin corriente, la caldera pierde la protección antiheladas.</p>
+  <p><strong>Tampoco bajes el diferencial 1</strong> salvo para una reparación: sin corriente, los relés no responden, las electroválvulas no abren y ninguna zona calienta.</p>
+  <ul class="check">
+    <li>Al inicio de cada temporada, enciende las zonas una a una y comprueba que cada válvula abre y que la caldera arranca.</li>
+    <li>Revisa las pilas de los tres sensores de temperatura.</li>
+    <li>Comprueba en el Panel PRO que los tres relés y los tres sensores aparecen en línea.</li>
+    <li>Haz la revisión anual de la caldera con el servicio técnico.</li>
+  </ul>
+  <p>El esquema hidráulico y el eléctrico de la instalación están en el archivo <code>calefaccion_esquemas.drawio</code>.</p>
+
+    </div>
+  </details>
+</section>
+
+<!-- TELEVISIÓN -->
+<section class="view wrap page" id="view-television" data-title="📺 Televisión" hidden>
+  <h1><span aria-hidden="true">📺</span> Televisión</h1>
+  <p class="lead">Cómo encender la tele, ver los canales y usar las apps.</p>
+  <div class="todo">
+    <h2>Sección por completar</h2>
+    <p>Para escribirla hacen falta estos datos:</p>
+    <ul>
+      <li>Marca y modelo de la tele, y cuántos mandos hay.</li>
+      <li>Si hay decodificador, Chromecast, Fire TV o similar.</li>
+      <li>Qué apps se usan (Netflix, YouTube…) y si hay que iniciar sesión.</li>
+      <li>Cómo se pasa de la TDT a las apps y al revés.</li>
+      <li>Qué hacer si se pierde la señal o la imagen.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COCINA -->
+<section class="view wrap page" id="view-cocina" data-title="🍳 Cocina" hidden>
+  <h1><span aria-hidden="true">🍳</span> Cocina</h1>
+  <p class="lead">Placa, horno, campana y lavavajillas.</p>
+  <div class="todo">
+    <h2>Sección por completar</h2>
+    <p>Para escribirla hacen falta estos datos:</p>
+    <ul>
+      <li>Tipo de placa (inducción, vitrocerámica o gas) y si tiene bloqueo de seguridad.</li>
+      <li>Horno: marca y cómo se pone el modo y la temperatura habituales.</li>
+      <li>Campana: cómo se enciende y si tiene filtros que limpiar.</li>
+      <li>Lavavajillas: marca, programa habitual y dónde están las pastillas.</li>
+      <li>Cafetera u otros aparatos con algo especial.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LAVADORA -->
+<section class="view wrap page" id="view-lavadora" data-title="🧺 Lavadora" hidden>
+  <h1><span aria-hidden="true">🧺</span> Lavadora</h1>
+  <p class="lead">Programas, detergente y dónde tender.</p>
+  <div class="todo">
+    <h2>Sección por completar</h2>
+    <p>Para escribirla hacen falta estos datos:</p>
+    <ul>
+      <li>Marca y modelo de la lavadora.</li>
+      <li>Programa habitual y temperatura recomendada.</li>
+      <li>Dónde están el detergente y el suavizante, y en qué cajetín va cada uno.</li>
+      <li>Dónde se tiende, o si hay secadora.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- AGUA CALIENTE -->
+<section class="view wrap page" id="view-agua" data-title="🚿 Agua caliente" hidden>
+  <h1><span aria-hidden="true">🚿</span> Agua caliente</h1>
+  <p class="lead">El agua caliente de los grifos y la ducha la calienta la misma caldera que la calefacción.</p>
+  <h2>Qué hace falta</h2>
+  <p>Solo una cosa: que la caldera esté <strong>habilitada</strong>. Con eso, la caldera arranca sola al abrir un grifo de agua caliente. No hace falta que ningún termostato de la calefacción pida calor.</p>
+  <p>La caldera se habilita de dos formas:</p>
+  <ul>
+    <li><strong>Desde el Panel PRO o la app de Sonoff:</strong> pon el dispositivo MINI-D de la caldera en ON.</li>
+    <li><strong>Con el botón de la propia caldera.</strong></li>
+  </ul>
+  <p>Con la caldera deshabilitada no sale agua caliente. Más detalles en <a href="#calefaccion">Calefacción</a>.</p>
+  <h2>Si no sale agua caliente</h2>
+  <ol>
+    <li>Comprueba en el Panel PRO o en la app que la caldera está habilitada (MINI-D en ON).</li>
+    <li>Mira si la pantalla de la caldera muestra un error.</li>
+    <li>Comprueba que no ha saltado el diferencial 2 de la calefacción. Si salta, súbelo una vez; si vuelve a saltar, avisa a un electricista.</li>
+    <li>Si sigue sin salir, mira en <a href="#ayuda">¿Necesitas ayuda?</a> a quién avisar.</li>
+  </ol>
+  <h2>En verano</h2>
+  <p>Si quieres agua caliente, deja la caldera habilitada y los termostatos de la calefacción apagados.</p>
+</section>
+
+<!-- BASURA -->
+<section class="view wrap page" id="view-basura" data-title="♻️ Basura y reciclaje" hidden>
+  <h1><span aria-hidden="true">♻️</span> Basura y reciclaje</h1>
+  <p class="lead">Dónde están los contenedores del pueblo y qué va en cada uno.</p>
+  <h2>Contenedores en la calle</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Contenedor</th><th>Dónde está</th><th>Distancia</th></tr></thead>
+    <tbody>
+      <tr><td>Residuo mezclado</td><td>En la plaza del pueblo, junto a la bolera</td><td>150 m</td></tr>
+      <tr><td>Papel y vidrio</td><td>Hacia el barrio de El Cuestu</td><td>250 m</td></tr>
+    </tbody>
+  </table></div>
+  <div class="todo">
+    <h2>Por completar</h2>
+    <p>Datos que faltan:</p>
+    <ul>
+      <li>Qué cubos hay en casa y dónde están.</li>
+      <li>Dónde van los envases y la materia orgánica, si hay contenedor para ellos.</li>
+      <li>Si hay horario o días de recogida.</li>
+      <li>Dónde se guardan las bolsas de repuesto.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ANTES DE SALIR -->
+<section class="view wrap page" id="view-salir" data-title="🚪 Antes de salir" hidden>
+  <h1><span aria-hidden="true">🚪</span> Antes de salir</h1>
+  <p class="lead">Qué dejar preparado al irte y qué hacer antes de volver.</p>
+  <h2>Al irte de casa</h2>
+  <ul class="check">
+    <li>Apaga los termostatos de la calefacción.</li>
+    <li>Deshabilita la caldera desde el Panel PRO, la app o el botón de la caldera.</li>
+    <li>Deja subidos los diferenciales 1 y 2 de la calefacción: la caldera necesita corriente para protegerse de las heladas.</li>
+  </ul>
+  <h2>Antes de volver</h2>
+  <ul class="check">
+    <li>Unas horas antes de llegar, habilita la caldera desde el móvil.</li>
+    <li>Sube las temperaturas de los termostatos.</li>
+  </ul>
+  <div class="todo">
+    <h2>Por completar</h2>
+    <p>Puedes añadir aquí lo demás que haya que revisar al salir: ventanas y persianas, luces, llave de paso del agua, alarma, llaves…</p>
+  </div>
+</section>
+
+<!-- AYUDA -->
+<section class="view wrap page" id="view-ayuda" data-title="🆘 ¿Necesitas ayuda?" hidden>
+  <h1><span aria-hidden="true">🆘</span> ¿Necesitas ayuda?</h1>
+  <p class="lead">A quién llamar y qué hacer si algo no funciona.</p>
+  <h2>Teléfonos</h2>
+  <div class="contacts">
+    <div class="contact sos"><div><b>Emergencias</b><span>Fuego, olor a gas, accidente</span></div><span class="num">112</span></div>
+    <div class="contact blank"><div><b>Propietario</b><span>Para cualquier duda</span></div><span class="num">Por completar</span></div>
+    <div class="contact blank"><div><b>Mantenimiento de la calefacción</b><span>Relés, válvulas, Panel PRO</span></div><span class="num">Por completar</span></div>
+    <div class="contact blank"><div><b>Servicio técnico de la caldera</b><span>Averías y revisión anual</span></div><span class="num">Por completar</span></div>
+  </div>
+  <h2>Si algo no funciona</h2>
+  <ul>
+    <li><strong>La calefacción no calienta:</strong> mira la tabla «Si algo falla» en <a href="#calefaccion">Calefacción</a>.</li>
+    <li><strong>No sale agua caliente:</strong> mira <a href="#agua">Agua caliente</a>.</li>
+    <li><strong>Ha saltado un diferencial:</strong> súbelo una vez. Si vuelve a saltar, no insistas y avisa a un electricista.</li>
+  </ul>
+  <div class="todo">
+    <h2>Por completar</h2>
+    <p>Datos útiles para tener a mano:</p>
+    <ul>
+      <li>Dirección de la casa.</li>
+      <li>Nombre y contraseña de la wifi.</li>
+      <li>Dónde está el cuadro eléctrico.</li>
+      <li>Dónde está la llave de paso del agua.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function(){
+  var sections=[["calefaccion","🔥","Calefacción"],["television","📺","Televisión"],["cocina","🍳","Cocina"],["lavadora","🧺","Lavadora"],["agua","🚿","Agua caliente"],["basura","♻️","Basura y reciclaje"],["salir","🚪","Antes de salir"],["ayuda","🆘","Ayuda"]];
+  var ids=["inicio"].concat(sections.map(function(s){return s[0]}));
+
+  /* Al final de cada sección: accesos directos al resto, siempre visibles */
+  document.querySelectorAll("section.view").forEach(function(sec){
+    var me=sec.id.replace("view-","");
+    var box=document.createElement("nav");box.className="more";box.setAttribute("aria-label","Otras secciones");
+    var html='<p>Otras secciones</p><div class="chips"><a href="#inicio"><span aria-hidden="true">🏠</span> Inicio</a>';
+    sections.forEach(function(s){ if(s[0]!==me) html+='<a href="#'+s[0]+'"><span aria-hidden="true">'+s[1]+'</span> '+s[2]+'</a>'; });
+    box.innerHTML=html+'</div>';sec.appendChild(box);
+  });
+
+  /* Etiquetas de columna para la vista en tarjetas del móvil */
+  document.querySelectorAll(".tbl table").forEach(function(t){
+    var heads=[].map.call(t.querySelectorAll("thead th"),function(th){return th.textContent.trim()});
+    t.querySelectorAll("tbody tr").forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(heads[i])td.setAttribute("data-label",heads[i])});});
+  });
+
+  /* Índice de apartados en las secciones largas */
+  document.querySelectorAll("section.view").forEach(function(sec){
+    var hs=[].filter.call(sec.querySelectorAll(":scope > h2"),function(h){return !h.closest(".todo")});
+    if(hs.length<4)return;
+    var nav=document.createElement("nav");nav.className="toc";nav.setAttribute("aria-label","Ir al apartado");
+    hs.forEach(function(h){var b=document.createElement("button");b.type="button";b.textContent=h.textContent;
+      b.addEventListener("click",function(){h.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});nav.appendChild(b);});
+    var tech=sec.querySelector("details.tech");
+    if(tech){var b=document.createElement("button");b.type="button";b.textContent="Información técnica";
+      b.addEventListener("click",function(){tech.open=true;tech.scrollIntoView({behavior:"smooth"})});nav.appendChild(b);}
+    var lead=sec.querySelector(".lead");lead.parentNode.insertBefore(nav,lead.nextSibling);
+  });
+
+  var top=document.createElement("button");top.type="button";top.className="top";top.setAttribute("aria-label","Volver arriba");top.textContent="↑";top.hidden=true;
+  top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});document.body.appendChild(top);
+  window.addEventListener("scroll",function(){top.hidden=window.scrollY<600},{passive:true});
+
+  var bar=document.getElementById("bar"),barTitle=document.getElementById("bar-title");
+  function show(){
+    var h=(location.hash||"").replace("#","");if(ids.indexOf(h)<0)h="inicio";
+    ids.forEach(function(id){document.getElementById("view-"+id).hidden=(id!==h);});
+    bar.hidden=(h==="inicio");
+    if(h!=="inicio")barTitle.textContent=document.getElementById("view-"+h).getAttribute("data-title");
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show);show();
+})();
+</script>
+
+</body>
+</html>
